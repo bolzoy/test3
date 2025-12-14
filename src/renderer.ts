@@ -27,7 +27,12 @@
  */
 
 import './index.css';
+import './frontend/styles/app.css';
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { App } from './frontend/components/App';
 
-console.log(
-  '👋 This message is being logged by "renderer.js", included via webpack',
-);
+const root = document.getElementById('root');
+if (root) {
+  ReactDOM.createRoot(root).render(React.createElement(App));
+}
