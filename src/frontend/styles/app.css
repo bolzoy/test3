@@ -130,6 +130,10 @@ body {
   white-space: nowrap;
 }
 
+.owner-badge {
+  margin-left: auto;
+}
+
 .channel-time {
   font-size: 12px;
   color: #707579;

@@ -31,6 +31,7 @@ export const App: React.FC = () => {
       <Sidebar
         channelRepo={repos.channelRepo}
         postRepo={repos.postRepo}
+        accountRepo={repos.accountRepo}
         selectedChannelId={selectedChannelId}
         onSelectChannel={setSelectedChannelId}
         searchQuery={searchQuery}
@@ -40,6 +41,7 @@ export const App: React.FC = () => {
       <MainContent
         channelRepo={repos.channelRepo}
         postRepo={repos.postRepo}
+        accountRepo={repos.accountRepo}
         selectedChannelId={selectedChannelId}
         onChannelUpdate={handleChannelUpdate}
       />

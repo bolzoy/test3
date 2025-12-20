@@ -10,6 +10,7 @@ interface ChannelItemProps {
   unreadCount?: number;
   lastMessage?: string;
   lastMessageTimestamp?: Date;
+  isOwned?: boolean;
 }
 
 export const ChannelItem: React.FC<ChannelItemProps> = ({
@@ -19,6 +20,7 @@ export const ChannelItem: React.FC<ChannelItemProps> = ({
   unreadCount = 0,
   lastMessage,
   lastMessageTimestamp,
+  isOwned = false,
 }) => {
   return (
     <div
@@ -30,8 +32,10 @@ export const ChannelItem: React.FC<ChannelItemProps> = ({
       </div>
       <div className="channel-info">
         <div className="channel-header">
-          <span className="channel-icon">👥</span>
-          <span className="channel-name">{channel.name}</span>
+          <span className="channel-name">
+            {channel.name}
+          </span>
+          {isOwned && <span className="owner-badge">🔑</span>}
           <span className="channel-time">
             {lastMessageTimestamp ? formatTime(lastMessageTimestamp) : '11:27'}
           </span>

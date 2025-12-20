@@ -2,10 +2,12 @@ import React, { useMemo } from 'react';
 import { ChannelItem } from './ChannelItem';
 import { ChannelRepository } from '../repositories/ChannelRepository';
 import { PostRepository } from '../repositories/PostRepository';
+import { AccountRepository } from '../repositories/AccountRepository';
 
 interface ChannelListProps {
   channelRepo: ChannelRepository;
   postRepo: PostRepository;
+  accountRepo: AccountRepository;
   selectedChannelId: string | null;
   onSelectChannel: (channelId: string) => void;
   searchQuery: string;
@@ -14,6 +16,7 @@ interface ChannelListProps {
 export const ChannelList: React.FC<ChannelListProps> = ({
   channelRepo,
   postRepo,
+  accountRepo,
   selectedChannelId,
   onSelectChannel,
   searchQuery,
@@ -24,6 +27,8 @@ export const ChannelList: React.FC<ChannelListProps> = ({
     }
     return channelRepo.getAll();
   }, [channelRepo, searchQuery]);
+  
+  const currentAccount = accountRepo.getCurrentAccount()?.account;
   
   // Sort channels by most recent post
   const sortedChannels = useMemo(() => {
@@ -49,6 +54,7 @@ export const ChannelList: React.FC<ChannelListProps> = ({
       {sortedChannels.map(([id, channel]) => {
         const postCount = postRepo.getPostCount(id);
         const lastPost = postRepo.getMostRecentPost(id);
+        const isOwned = currentAccount?.ownedChannelIds.includes(id) ?? false;
          
         return (
           <ChannelItem
@@ -60,6 +66,7 @@ export const ChannelList: React.FC<ChannelListProps> = ({
             unreadCount={postCount}
             lastMessage={lastPost?.text.substring(0, 50)}
             lastMessageTimestamp={lastPost?.publicationTimestamp}
+            isOwned={isOwned}
           />
         );
       })}

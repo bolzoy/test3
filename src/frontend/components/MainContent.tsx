@@ -4,12 +4,14 @@ import { MessageArea } from './MessageArea';
 import { MessageInput } from './MessageInput';
 import { ChannelRepository } from '../repositories/ChannelRepository';
 import { PostRepository } from '../repositories/PostRepository';
+import { AccountRepository } from '../repositories/AccountRepository';
 import { Post } from '../../model/Post';
 import { FileLocator } from '../../model/FileLocator';
 
 interface MainContentProps {
   channelRepo: ChannelRepository;
   postRepo: PostRepository;
+  accountRepo: AccountRepository;
   selectedChannelId: string | null;
   onChannelUpdate?: () => void;
 }
@@ -17,6 +19,7 @@ interface MainContentProps {
 export const MainContent: React.FC<MainContentProps> = ({
   channelRepo,
   postRepo,
+  accountRepo,
   selectedChannelId,
   onChannelUpdate,
 }) => {
@@ -59,6 +62,9 @@ export const MainContent: React.FC<MainContentProps> = ({
     );
   }
   
+  const currentAccount = accountRepo.getCurrentAccount()?.account;
+  const isOwner = selectedChannelId && currentAccount?.ownedChannelIds.includes(selectedChannelId);
+  
   return (
     <div className="main-content">
       <ChatHeader channel={channel} />
@@ -68,7 +74,13 @@ export const MainContent: React.FC<MainContentProps> = ({
         channelId={selectedChannelId}
         key={refreshKey} // Force re-mount on new messages
       />
-      <MessageInput onSendMessage={handleSendMessage} />
+      {isOwner ? (
+        <MessageInput onSendMessage={handleSendMessage} />
+      ) : (
+        <div className="read-only-message" style={{padding: '20px', textAlign: 'center', color: '#666'}}>
+          Only the channel owner can send messages.
+        </div>
+      )}
     </div>
   );
 };

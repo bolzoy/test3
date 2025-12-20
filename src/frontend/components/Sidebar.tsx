@@ -3,10 +3,12 @@ import { SearchBar } from './SearchBar';
 import { ChannelList } from './ChannelList';
 import { ChannelRepository } from '../repositories/ChannelRepository';
 import { PostRepository } from '../repositories/PostRepository';
+import { AccountRepository } from '../repositories/AccountRepository';
 
 interface SidebarProps {
   channelRepo: ChannelRepository;
   postRepo: PostRepository;
+  accountRepo: AccountRepository;
   selectedChannelId: string | null;
   onSelectChannel: (channelId: string) => void;
   searchQuery: string;
@@ -17,6 +19,7 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({
   channelRepo,
   postRepo,
+  accountRepo,
   selectedChannelId,
   onSelectChannel,
   searchQuery,
@@ -34,6 +37,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <ChannelList
         channelRepo={channelRepo}
         postRepo={postRepo}
+        accountRepo={accountRepo}
         selectedChannelId={selectedChannelId}
         onSelectChannel={onSelectChannel}
         searchQuery={searchQuery}
