@@ -5,6 +5,7 @@ import { MessageInput } from './MessageInput';
 import { ChannelRepository } from '../repositories/ChannelRepository';
 import { PostRepository } from '../repositories/PostRepository';
 import { Post } from '../../model/Post';
+import { FileLocator } from '../../model/FileLocator';
 
 interface MainContentProps {
   channelRepo: ChannelRepository;
@@ -21,11 +22,11 @@ export const MainContent: React.FC<MainContentProps> = ({
 }) => {
   const [refreshKey, setRefreshKey] = useState(0);
 
-  const handleSendMessage = (text: string) => {
+  const handleSendMessage = (text: string, attachments: FileLocator[]) => {
     if (!selectedChannelId) return;
     
-    // Create new post
-    const newPost = new Post(text, [], new Date());
+    // Create new post with attachments
+    const newPost = new Post(text, attachments, new Date());
     
     // Add to repository
     postRepo.add(selectedChannelId, newPost);
